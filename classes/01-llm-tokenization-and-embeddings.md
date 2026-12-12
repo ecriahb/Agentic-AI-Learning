@@ -1,83 +1,103 @@
 # Class 01 — LLM, Tokens, Tokenization and Embeddings
 
-## 1. What is an LLM?
+Each concept has a **Standard English Definition (Interview Answer)** followed by a simple explanation and example.
 
-LLM ka full form **Large Language Model** hai. Ye AI model text ko process karke context ke basis par agla text/token predict karta hai. Iska use questions answer karne, text summarize karne, explanations dene aur text generate karne jaise kaamon mein hota hai.
+## 1. Large Language Model (LLM)
 
-Important distinction:
+**Standard English definition — Interview answer**
 
-- **LLM** model hai.
-- **API** model ya service tak pahunchne ka interface ho sakta hai.
-- **Ollama** ek local model runtime/server hai jo model ko run kar sakta hai aur API expose kar sakta hai.
+> A Large Language Model (LLM) is a machine learning model trained on large amounts of text data to understand and generate human-like text. It processes input as tokens and generates output by predicting token sequences based on the context.
 
-## 2. What is a token?
+**Simple explanation (Hinglish):** LLM ek AI model hai jo text ko process karta hai aur context ke basis par agla token predict karke response generate karta hai. Iska use question answering, summarization, explanation aur text generation mein hota hai.
 
-Token text ka chhota unit hota hai jise tokenizer model ke input/output ke liye use karta hai. Token zaroori nahi ki ek complete word ho. Token word, word ka part, punctuation ya whitespace-related unit ho sakta hai.
+**Remember the distinction:**
+- LLM = the model.
+- API = an interface through which software can access a model or service.
+- Ollama = a local model runtime/server that can run a model and expose an API.
 
-Example (illustrative only):
+## 2. Token
 
-`"Hello, world!"` ko tokenizer multiple tokens mein split kar sakta hai. Exact split tokenizer/model par depend karta hai.
+**Standard English definition — Interview answer**
+
+> A token is the basic unit of text that a language model processes. A token may represent a complete word, part of a word, punctuation mark, or another text unit, depending on the tokenizer.
+
+**Simple explanation:** Token text ka chhota processing unit hota hai. Token hamesha ek complete word nahi hota.
+
+Example (illustrative only): `"Hello, world!"` can be split into multiple tokens. The exact split depends on the tokenizer/model.
 
 ## 3. Tokenization
 
-Tokenization text ko tokens mein convert karne ki process hai.
+**Standard English definition — Interview answer**
 
-**Flow:**
+> Tokenization is the process of converting input text into smaller units called tokens, which can then be mapped to token IDs and processed by a language model.
 
-`Input text → Tokenizer → Tokens → Token IDs → Model`
+**Simple explanation:** Tokenization text ko tokens mein divide karne ki process hai.
 
-Model text ko directly human-readable form mein process nahi karta; tokenizer text ko model ke vocabulary ke token IDs mein map karta hai.
+**Flow:** `Input text → Tokenizer → Tokens → Token IDs → Model`
 
-## 4. Token IDs
+## 4. Token ID
 
-Har vocabulary token ka ek numeric ID hota hai. Token ID model ke liye token ko identify karta hai.
+**Standard English definition — Interview answer**
 
-Example (sirf samjhane ke liye; actual IDs nahi):
+> A token ID is a numerical identifier assigned to a token in a tokenizer's vocabulary. Language models use these IDs as numerical representations of token units in their input and output sequences.
 
-| Token | Illustrative ID |
+**Simple explanation:** Vocabulary mein har token ka ek numeric ID hota hai. Model token ko us ID ke through identify karta hai.
+
+Illustrative values only:
+
+| Token | Example ID |
 |---|---:|
 | Hello | 101 |
 | world | 205 |
 | ! | 17 |
 
-Actual token IDs tokenizer ke vocabulary par depend karte hain.
+Actual IDs depend on the tokenizer vocabulary.
 
-## 5. Vectors and vector embeddings
+## 5. Vector
 
-Vector numbers ki ordered list hoti hai. Vector embedding kisi token ya text ko numbers ke vector ke roop mein represent karti hai, taaki model mathematical operations ke through representation par kaam kar sake.
+**Standard English definition — Interview answer**
 
-Illustrative vector:
+> A vector is an ordered collection of numerical values that represents information in a multidimensional mathematical space.
 
-`[0.12, -0.45, 0.88, 0.31]`
+**Simple explanation:** Vector numbers ki ordered list hoti hai.
 
-Ye values example hain, kisi actual model ke embedding output nahi.
+Example: `[0.12, -0.45, 0.88, 0.31]`. These are illustrative values, not actual model output.
 
-Embedding space mein related meanings wale text representations aksar ek doosre ke closer ho sakte hain. Iska exact behaviour model aur embedding method par depend karta hai.
+## 6. Vector Embedding
 
-## 6. Attention score
+**Standard English definition — Interview answer**
 
-Attention mechanism model ko input ke different tokens ke beech relevance/context relationships calculate karne mein help karta hai.
+> A vector embedding is a numerical representation of data, such as a token or text, in a multidimensional vector space. It enables machine learning models to perform mathematical operations on semantic or contextual representations.
 
-Simple intuition: sentence mein kisi token ko process karte waqt model ko decide karna hota hai ki baaki tokens mein se kis par kitna focus karna hai. Attention scores is weighting process ka part hain.
+**Simple explanation:** Embedding kisi token ya text ko numbers ke vector ke form mein represent karti hai. Embedding space mein related meanings wale representations aksar ek doosre ke closer ho sakte hain; exact behaviour model aur embedding method par depend karta hai.
 
-Ye human-style conscious attention nahi hai; mathematical computation hai.
+## 7. Attention Score
 
-## 7. End-to-end conceptual flow
+**Standard English definition — Interview answer**
+
+> An attention score is a numerical value used by an attention mechanism to determine how much focus one token should place on other tokens when computing a contextual representation.
+
+**Simple explanation:** Sentence mein kisi token ko process karte waqt model ko calculate karna hota hai ki doosre tokens context ke liye kitne relevant hain. Attention scores is weighting calculation ka part hain. Ye mathematical computation hai, human-style conscious attention nahi.
+
+## 8. End-to-end conceptual flow
 
 `Text → Tokenization → Token IDs → Embedding vectors → Attention computations → Model output`
 
-## Quick revision
+## Quick interview revision
 
-- Token = text ka processing unit.
-- Tokenization = text ko tokens mein split karna.
-- Token ID = vocabulary mein token ka numeric identifier.
-- Vector = numbers ki ordered list.
-- Embedding = token/text ki vector representation.
-- Attention score = tokens ke beech relevance/weighting calculation ka part.
+| Concept | One-line answer |
+|---|---|
+| LLM | A model trained on large text datasets to understand and generate text. |
+| Token | The basic text unit processed by a language model. |
+| Tokenization | The process of splitting text into tokens. |
+| Token ID | A numerical identifier for a token in a tokenizer vocabulary. |
+| Vector | An ordered collection of numerical values. |
+| Embedding | A vector representation of a token or other data. |
+| Attention score | A value used to calculate token-to-token relevance/weighting. |
 
 ## Check your understanding
 
-1. Kya token hamesha ek complete word hota hai?
-2. Tokenization aur embedding mein kya difference hai?
-3. Token ID ka purpose kya hai?
-4. Attention scores model ko kis tarah help karte hain?
+1. Is a token always a complete word?
+2. What is the difference between tokenization and embedding?
+3. Why does a tokenizer assign token IDs?
+4. How do attention scores help a model use context?
